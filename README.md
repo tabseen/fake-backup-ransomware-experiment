@@ -4,7 +4,7 @@
 
 ## What This Is
 
-A non-functional ransomware demonstration disguised as legitimate backup software. Built for cybersecurity awareness and LinkedIn educational content.
+A non-functional ransomware demonstration disguised as legitimate backup software. Built for cybersecurity awareness and educational purposes.
 
 **This is NOT malware.** It contains no real encryption, no network communication, and only touches files it creates itself inside a `BACKUP_DEMO_FILES` folder on your Desktop.
 
@@ -22,44 +22,35 @@ Without deleting the originals, the attack fails -- users simply ignore the lock
 
 | # | Measure | Purpose |
 |---|---------|---------|
-| 1 | Self-integrity scan | Refuses to run if real crypto libraries are detected in source |
+| 1 | Self-integrity scan | Refuses to run if tampering is detected |
 | 2 | Windows file locking | Demo files cannot be deleted from Explorer while app runs |
 | 3 | Folder watchdog | Unauthorized files added to the demo folder are removed |
 | 4 | Automatic cleanup | Demo folder is deleted when the app closes |
 | 5 | Phase-aware protection | File access rules adapt as the demo progresses |
 | 6 | Single-instance lock | Prevents running two copies simultaneously |
 
-## How to Run
+## How to Use
 
-### Option A: Run the Python script
-```
-pip install Pillow
-python backup_ransomware_demo.py
-```
-
-### Option B: Compile to standalone .exe
-```
-pip install pyinstaller pillow
-pyinstaller --onefile --noconsole --windowed --icon=appicon.ico --name=BackupNestPro21 backup_ransomware_demo.py
-```
-The .exe will be in the `dist/` folder.
+1. Download **BackupNestPro21.exe** from the [Releases](../../releases) page
+2. Run the .exe on a Windows 10/11 machine
+3. Accept the Terms & Conditions
+4. Follow the on-screen instructions
 
 ## Demo Flow
 
 1. **Terms & Conditions** -- Users must accept a EULA before proceeding
 2. **Welcome Screen** -- Explains the demo setup
-3. **File Explorer opens** -- Shows 7 sample files (budget, contacts, photos, etc.) created on the Desktop
+3. **File Explorer opens** -- Shows 7 sample files (budget, contacts, photos, etc.) created on your Desktop
 4. **Backup begins** -- Progress bar and log show files being "backed up"
-5. **Originals deleted** -- The log shows `[HIDDEN FROM USER]` deletion messages in red
-6. **Ransom screen** -- Black screen with red text demanding Bitcoin payment
+5. **Originals deleted** -- The critical attack step happens silently
+6. **Ransom screen** -- Demands payment for file recovery
 7. **Explanation screen** -- Breaks down exactly what happened and why it worked
 8. **Restart** -- Clean up and run the demo again
 
 ## Requirements
 
-- Windows 10/11
-- Python 3.10+ (if running from source)
-- Pillow (for icon generation, if running from source)
+- Windows 10 or 11
+- No installation needed -- single standalone .exe
 
 ## Disclaimer
 
